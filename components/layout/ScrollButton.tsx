@@ -4,7 +4,10 @@ import { ArrowDown, ArrowUp } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export default function ScrollButton() {
-  const [target, setTarget] = useState<{ id: string; backToTop: boolean } | null>(null);
+  const [target, setTarget] = useState<{
+    section: HTMLElement;
+    backToTop: boolean;
+  } | null>(null);
 
   useEffect(() => {
     const sections = Array.from(
@@ -23,8 +26,8 @@ export default function ScrollButton() {
       const destination = next ?? sections[0];
       if (destination === previous) return;
       previous = destination;
-      
-      setTarget({ id: destination.id, backToTop: !next });
+
+      setTarget({ section: destination, backToTop: !next });
     }
 
     updateTarget();
@@ -40,16 +43,20 @@ export default function ScrollButton() {
 
   if (!target) return null;
 
-  const { backToTop } = target;
+  const { section, backToTop } = target;
   const Arrow = backToTop ? ArrowUp : ArrowDown;
 
   return (
-    <a
-      href={`#${target.id}`}
+    <button
+      type="button"
+      onClick={() => {
+        section.focus({ preventScroll: true });
+        section.scrollIntoView({ block: "start" });
+      }}
       aria-label={backToTop ? "Back to top" : "Scroll to next section"}
-      className="fixed bottom-8 left-1/2 z-30 grid size-12 -translate-x-1/2 place-items-center rounded-full border border-white/40 bg-black/25 text-white backdrop-blur-md transition-colors hover:bg-black/50 focus-visible:outline-2 focus-visible:outline-offset-4"
+      className="fixed bottom-8 left-1/2 z-30 grid size-12 cursor-pointer -translate-x-1/2 place-items-center rounded-full border border-white/40 bg-black/25 text-white backdrop-blur-md transition-colors hover:bg-black/50 focus-visible:outline-2 focus-visible:outline-offset-4"
     >
       <Arrow aria-hidden="true" size={24} className="motion-safe:animate-bounce" />
-    </a>
+    </button>
   );
 }
