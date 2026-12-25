@@ -9,6 +9,8 @@ export default function JPGlass({
   bloom = 1,
   aberration = 0,
   bloomColor = "#bfe0ff",
+  gradient = /** @type {import("hazeglow").GradientConfig | null} */ (null),
+  refraction = 0,
   auto = undefined,
   transparency = 0.82,
   followPage = true,
@@ -42,6 +44,8 @@ export default function JPGlass({
         if (request.signal.aborted || !canvas.current) return;
         logo = mountJPGlass(canvas.current, buffer, {
           follow: followPage ? window : canvas.current,
+          gradient,
+          refraction,
           auto,
           transparency: clarity.current,
         });
@@ -59,7 +63,7 @@ export default function JPGlass({
       controller.current = null;
       logo?.destroy();
     };
-  }, [auto, followPage, modelSrc]);
+  }, [auto, followPage, gradient, modelSrc, refraction]);
 
   return (
     <div className={className}>

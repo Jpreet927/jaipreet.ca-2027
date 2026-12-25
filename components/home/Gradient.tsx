@@ -1,7 +1,7 @@
 import { Hazeglow, parseConfig } from "hazeglow";
 import CRTWarp from "@/components/effects/CRTWarp/CRTWarp";
 
-const config = parseConfig({
+export const config = parseConfig({
   version: 1,
   seed: 11,
   shape: "blob",
@@ -30,7 +30,7 @@ const config = parseConfig({
 
 export function Gradient() {
   return (
-    <div className="relative isolate aspect-video w-screen" aria-hidden="true">
+    <div className="relative isolate h-screen w-screen" aria-hidden="true">
       <Hazeglow config={config} />
       <div className="pointer-events-none absolute inset-0 w-screen opacity-50 mix-blend-overlay">
         <CRTWarp
