@@ -30,9 +30,9 @@ export const config = parseConfig({
 
 export function Gradient() {
   return (
-    <div className="relative isolate h-screen w-screen" aria-hidden="true">
+    <div className="relative isolate h-full w-full" aria-hidden="true">
       <Hazeglow config={config} />
-      <div className="pointer-events-none absolute inset-0 w-screen opacity-50 mix-blend-overlay">
+      <div className="pointer-events-none absolute inset-0 w-full opacity-50 mix-blend-overlay">
         <CRTWarp
           color="#e8ecff"
           backgroundColor="#0b0b0c"
