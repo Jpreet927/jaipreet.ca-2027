@@ -1,0 +1,7 @@
+{
+  "[typescriptreact]": {
+    "editor.colorDecorators": true,
+    "editor.defaultColorDecorators": "always",
+    "editor.colorDecoratorsActivatedOn": "clickAndHover"
+  }
+}
