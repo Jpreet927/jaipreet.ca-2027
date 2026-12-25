@@ -7,11 +7,13 @@ export default function JPGlass({
   modelSrc = "/jp-glass.glb",
   poster = "/jp-glass.webp",
   bloom = 1,
+  aberration = 0,
   bloomColor = "#bfe0ff",
   auto = undefined,
   transparency = 0.82,
   followPage = true,
 }) {
+  const filtered = bloom > 0 || aberration > 0;
   const filterId = useId();
   const canvas = useRef(null);
   const controller = useRef(null);
@@ -26,6 +28,7 @@ export default function JPGlass({
   useEffect(() => {
     const request = new AbortController();
     let logo;
+
     const model = fetch(modelSrc, { signal: request.signal }).then(
       (response) => {
         if (!response.ok)
@@ -33,6 +36,7 @@ export default function JPGlass({
         return response.arrayBuffer();
       },
     );
+
     Promise.all([import("./jp-glass.js"), model])
       .then(([{ mountJPGlass }, buffer]) => {
         if (request.signal.aborted || !canvas.current) return;
@@ -49,6 +53,7 @@ export default function JPGlass({
         console.warn("JPGlass is using its fallback image.", error);
         setReady(false);
       });
+
     return () => {
       request.abort();
       controller.current = null;
@@ -58,7 +63,7 @@ export default function JPGlass({
 
   return (
     <div className={className}>
-      {bloom > 0 && (
+      {filtered && (
         <svg width="0" height="0" className="absolute" aria-hidden="true">
           <defs>
             <filter
@@ -69,32 +74,60 @@ export default function JPGlass({
               height="180%"
               colorInterpolationFilters="sRGB"
             >
-              {/* Extract bright reflections, preserving the glass's transparency. */}
-              <feColorMatrix
-                type="matrix"
-                values="0 0 0 0 0
-                        0 0 0 0 0
-                        0 0 0 0 0
-                        0.85 2.86 0.29 0 -2.6"
-              />
-              <feComposite
-                in2="SourceAlpha"
-                operator="in"
-                result="highlights"
-              />
-              <feGaussianBlur in="highlights" stdDeviation="3" result="shine" />
-              <feGaussianBlur in="highlights" stdDeviation="14" result="halo" />
-              <feComposite
-                in="shine"
-                in2="halo"
-                operator="arithmetic"
-                k2={bloom * 0.3}
-                k3={bloom * 1.5}
-                result="bloomMask"
-              />
-              <feFlood floodColor={bloomColor} />
-              <feComposite in2="bloomMask" operator="in" />
-              <feBlend in2="SourceGraphic" mode="screen" />
+              {aberration > 0 && (
+                <>
+                  <feColorMatrix
+                    in="SourceGraphic"
+                    values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1"
+                  />
+                  <feOffset dx={aberration} result="red" />
+                  <feColorMatrix
+                    in="SourceGraphic"
+                    values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 0 1"
+                    result="blue"
+                  />
+                  <feColorMatrix
+                    in="SourceGraphic"
+                    values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 0 1"
+                  />
+                  <feOffset dx={-aberration} />
+                  {/* Preserve glass opacity where the channels overlap. */}
+                  <feBlend in2="red" mode="screen" />
+                  <feBlend in2="blue" mode="screen" />
+                  <feComposite in2="SourceAlpha" operator="in" result="split" />
+                </>
+              )}
+              {bloom > 0 && (
+                <>
+                  {/* Extract bright reflections, preserving the glass's transparency. */}
+                  <feColorMatrix
+                    in="SourceGraphic"
+                    type="matrix"
+                    values="0 0 0 0 0
+                            0 0 0 0 0
+                            0 0 0 0 0
+                            0.85 2.86 0.29 0 -2.6"
+                  />
+                  <feComposite
+                    in2="SourceAlpha"
+                    operator="in"
+                    result="highlights"
+                  />
+                  <feGaussianBlur in="highlights" stdDeviation="3" result="shine" />
+                  <feGaussianBlur in="highlights" stdDeviation="14" result="halo" />
+                  <feComposite
+                    in="shine"
+                    in2="halo"
+                    operator="arithmetic"
+                    k2={bloom * 0.3}
+                    k3={bloom * 1.5}
+                    result="bloomMask"
+                  />
+                  <feFlood floodColor={bloomColor} />
+                  <feComposite in2="bloomMask" operator="in" />
+                  <feBlend in2={aberration > 0 ? "split" : "SourceGraphic"} mode="screen" />
+                </>
+              )}
             </filter>
           </defs>
         </svg>
@@ -109,7 +142,7 @@ export default function JPGlass({
           width: "100%",
           height: "auto",
           aspectRatio: "8 / 5",
-          filter: bloom > 0 ? `url(#${filterId})` : undefined,
+          filter: filtered ? `url(#${filterId})` : undefined,
           touchAction: ready ? "pan-y" : "auto",
           cursor: ready ? "grab" : "default",
           background: ready

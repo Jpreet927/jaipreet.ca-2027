@@ -9,6 +9,7 @@ const Hero = () => {
           <JPGlass
             modelSrc="/jp-glass.glb"
             transparency={0.7}
+            aberration={3}
             bloom={2}
             bloomColor="#e0f2ffff"
           />
