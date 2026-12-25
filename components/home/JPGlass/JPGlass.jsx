@@ -26,10 +26,13 @@ export default function JPGlass({
   useEffect(() => {
     const request = new AbortController();
     let logo;
-    const model = fetch(modelSrc, { signal: request.signal }).then((response) => {
-      if (!response.ok) throw new Error(`Could not load ${modelSrc} (${response.status})`);
-      return response.arrayBuffer();
-    });
+    const model = fetch(modelSrc, { signal: request.signal }).then(
+      (response) => {
+        if (!response.ok)
+          throw new Error(`Could not load ${modelSrc} (${response.status})`);
+        return response.arrayBuffer();
+      },
+    );
     Promise.all([import("./jp-glass.js"), model])
       .then(([{ mountJPGlass }, buffer]) => {
         if (request.signal.aborted || !canvas.current) return;
@@ -74,15 +77,19 @@ export default function JPGlass({
                         0 0 0 0 0
                         0.85 2.86 0.29 0 -2.6"
               />
-              <feComposite in2="SourceAlpha" operator="in" result="highlights" />
+              <feComposite
+                in2="SourceAlpha"
+                operator="in"
+                result="highlights"
+              />
               <feGaussianBlur in="highlights" stdDeviation="3" result="shine" />
               <feGaussianBlur in="highlights" stdDeviation="14" result="halo" />
               <feComposite
                 in="shine"
                 in2="halo"
                 operator="arithmetic"
-                k2={bloom * 0.42}
-                k3={bloom * 0.95}
+                k2={bloom * 0.3}
+                k3={bloom * 1.5}
                 result="bloomMask"
               />
               <feFlood floodColor={bloomColor} />

@@ -1,4 +1,3 @@
-import React from "react";
 import { Gradient } from "./Gradient";
 import JPGlass from "./JPGlass/JPGlass";
 
@@ -9,9 +8,9 @@ const Hero = () => {
         <div className="absolute top-1/2 left-1/2 z-10 w-1/2 max-w-175 -translate-x-1/2 -translate-y-1/2">
           <JPGlass
             modelSrc="/jp-glass.glb"
-            transparency={0.8}
+            transparency={0.7}
             bloom={2}
-            bloomColor="#a9e1ffff"
+            bloomColor="#e0f2ffff"
           />
         </div>
         <Gradient />
