@@ -25,10 +25,19 @@ export default function Hero() {
         </div>
       </Section>
 
-      <Section id="intro" className={styles.intro}>
-        <h1 className="text-[clamp(2.5rem,10vw,10rem)] leading-tight font-extrabold tracking-[-0.07em]">
-          JP.
-        </h1>
+      <Section id="intro" className={`${styles.intro} relative`}>
+        <div className="grid lg:grid-cols-8 md:grid-cols-6 grid-cols-4 grid-rows-2">
+          <p className="text-4xl md:text-6xl lg:text-8xl leading-tight tracking-tighter lg:col-start-3 lg:col-end-8 md:col-start-2 md:col-end-7 col-start-1 col-end-5 row-start-1">
+            HELLO, I'M
+          </p>
+          <p className="text-4xl md:text-6xl lg:text-8xl leading-tight tracking-tighter lg:col-start-4 lg:col-end-8 md:col-start-3 md:col-end-7 col-start-1 col-end-5 row-start-2">
+            JAIPREET SINGH.
+          </p>
+        </div>
+        <div className="absolute bottom-0 left-0 p-5 md:p-8 flex justify-between items-center w-full">
+          <p className="text-sm md:text-base">SOFTWARE DEVELOPER / GRAPHIC DESIGNER / PHOTOGRAPHER</p>
+          <p className="text-sm md:text-base">TORONTO, CANADA</p>
+        </div>
       </Section>
     </div>
   );

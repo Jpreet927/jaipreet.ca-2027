@@ -1,5 +1,5 @@
 import ProgressiveBlur from "@/components/effects/ProgressiveBlur";
-import Link from "next/link";
+import RollingLink from "@/components/effects/RollingLink";
 
 export default function Nav() {
   return (
@@ -7,10 +7,10 @@ export default function Nav() {
       <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-full bg-linear-to-b from-black/70 via-black/40 to-transparent">
         <ProgressiveBlur vignette={0.75} />
       </div>
-      <p className="font-manrope text-2xl font-black text-white">JAIPREET</p>
+      <p className="font-inter text-2xl font-black text-white">JAIPREET</p>
       <div className="flex items-center gap-4 text-lg text-white font-bold">
-        <Link href="/work">WORK</Link>
-        <Link href="/about">ABOUT</Link>
+        <RollingLink href="/work">WORK</RollingLink>
+        <RollingLink href="/about">ABOUT</RollingLink>
       </div>
     </header>
   );

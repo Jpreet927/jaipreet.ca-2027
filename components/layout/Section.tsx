@@ -20,7 +20,7 @@ export default function Section({
       id={id}
       data-scroll-section
       tabIndex={-1}
-      className={`relative flex min-h-dvh w-full snap-start snap-always flex-col items-center justify-center text-center ${padding} ${className}`}
+      className={`relative flex min-h-dvh w-full snap-start snap-always flex-col items-center justify-center ${padding} ${className}`}
     >
       {children}
     </section>
