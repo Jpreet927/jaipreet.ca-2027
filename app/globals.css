@@ -111,3 +111,8 @@ html {
   0%, 100% { translate: 0 -2px; }
   50% { translate: 0 2px; }
 }
+
+@keyframes gridHighlight {
+  from { transform: translateY(-58%); }
+  77.68%, to { transform: translateY(58%); }
+}
