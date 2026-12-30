@@ -13,7 +13,7 @@ export default function ScrollButton() {
 
   useEffect(() => {
     const sections = Array.from(
-      document.querySelectorAll<HTMLElement>("main [data-scroll-section]"),
+      document.querySelectorAll<HTMLElement>("[data-scroll-section]"),
     );
     if (sections.length < 2) return;
 
