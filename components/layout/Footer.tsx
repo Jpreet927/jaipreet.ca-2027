@@ -18,7 +18,7 @@ export default async function Footer() {
         className="pointer-events-none -z-20 object-cover"
       />
       <div className="pointer-events-none absolute inset-0 z-10 bg-black/10" />
-      <footer className="w-full grid grid-cols-3 md:grid-cols-8 gap-3 text-left text-sm md:text-base p-5 md:p-8 items-center">
+      <footer className="w-full grid grid-cols-3 md:grid-cols-8 gap-6 text-left text-sm md:text-base p-5 md:p-8 items-center">
         <div className="col-span-2">
           <p className="font-bold">{`© ${new Date().getFullYear()} JAIPREET SINGH`}</p>
           <RollingLink href="mailto:jaipreetbsingh@gmail.com">JAIPREETBSINGH@GMAIL.COM</RollingLink>
