@@ -1,7 +1,7 @@
 import { Hazeglow, parseConfig } from "hazeglow";
 import CRTWarp from "@/components/effects/CRTWarp/CRTWarp";
 
-export const config = parseConfig({
+export const darkGradient = parseConfig({
   version: 1,
   seed: 11,
   shape: "blob",
@@ -28,7 +28,9 @@ export const config = parseConfig({
   effectAmount: 1,
 });
 
-export function Gradient() {
+export const lightGradient = { ...darkGradient, background: "#ffffff" };
+
+export function Gradient({ config }: { config: typeof darkGradient }) {
   return (
     <div className="relative isolate h-full w-full" aria-hidden="true">
       <Hazeglow config={config} />

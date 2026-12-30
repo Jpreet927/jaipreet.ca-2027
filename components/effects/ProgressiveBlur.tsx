@@ -2,6 +2,7 @@ type ProgressiveBlurProps = {
   edge?: "top" | "bottom" | "left" | "right";
   strength?: number;
   vignette?: number;
+  vignetteClassName?: string;
   className?: string;
 };
 
@@ -23,6 +24,7 @@ export default function ProgressiveBlur({
   edge = "top",
   strength = 16,
   vignette = 0,
+  vignetteClassName = "",
   className = "",
 }: ProgressiveBlurProps) {
   const vignetteMask = `linear-gradient(to ${direction[edge]}, black, transparent)`;
@@ -51,9 +53,9 @@ export default function ProgressiveBlur({
       })}
       {vignette > 0 && (
         <div
-          className="absolute inset-0"
+          className={`absolute inset-0 ${vignetteClassName}`}
           style={{
-            background: "radial-gradient(ellipse at center, transparent 35%, black 100%)",
+            background: "radial-gradient(ellipse at center, transparent 35%, var(--background) 100%)",
             opacity: vignette,
             maskImage: vignetteMask,
             WebkitMaskImage: vignetteMask,

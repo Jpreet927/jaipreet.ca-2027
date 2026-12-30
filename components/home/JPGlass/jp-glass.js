@@ -150,7 +150,7 @@ export function mountJPGlass(canvas,model,options={}){
   let program,buffers,counts,loc,raf=0,visible=true,lost=false,destroyed=false;
   // Render the same color field without the CRT overlay or fine grain.
   const source=document.createElement("canvas");
-  const gradient=options.gradient && options.refraction>0
+  let gradient=options.gradient && options.refraction>0
     ? {...options.gradient, grain:0, effect:"none"} : null;
   const renderer=gradient && createRenderer(source);
   let texture, ready=false, sampled=-1, time=0;
@@ -284,6 +284,12 @@ export function mountJPGlass(canvas,model,options={}){
   on(canvas,'lostpointercapture',e=>{if(drag&&drag.id===e.pointerId){drag=null;reset();}});
   resize();
   return {setAuto,rotate,reset,
+    setGradient(config){
+      if(!renderer || !config) return;
+      gradient={...config, grain:0, effect:"none"};
+      sampled=-1;
+      request();
+    },
     setTransparency(value){clarity=Math.max(0,Math.min(1,value));request();},
     get transparency(){return clarity;}, get auto(){return auto;},destroy(){
     destroyed=true;listeners.abort();ro.disconnect();io.disconnect();cancelAnimationFrame(raf);

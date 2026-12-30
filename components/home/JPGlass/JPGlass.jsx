@@ -19,8 +19,14 @@ export default function JPGlass({
   const filterId = useId();
   const canvas = useRef(null);
   const controller = useRef(null);
+  const currentGradient = useRef(gradient);
   const clarity = useRef(transparency);
   const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    currentGradient.current = gradient;
+    controller.current?.setGradient(gradient);
+  }, [gradient]);
 
   useEffect(() => {
     clarity.current = transparency;
@@ -44,7 +50,7 @@ export default function JPGlass({
         if (request.signal.aborted || !canvas.current) return;
         logo = mountJPGlass(canvas.current, buffer, {
           follow: followPage ? window : canvas.current,
-          gradient,
+          gradient: currentGradient.current,
           refraction,
           auto,
           transparency: clarity.current,
@@ -63,7 +69,7 @@ export default function JPGlass({
       controller.current = null;
       logo?.destroy();
     };
-  }, [auto, followPage, gradient, modelSrc, refraction]);
+  }, [auto, followPage, modelSrc, refraction]);
 
   return (
     <div className={className}>
